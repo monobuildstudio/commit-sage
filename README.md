@@ -1,26 +1,17 @@
 # commit-sage
 
-**AI-powered git commit message generator CLI** — write clear, conventional commit messages automatically, right from your terminal.
-
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Python Version](https://img.shields.io/badge/python-3.9%2B-blue.svg)
-![PyPI](https://img.shields.io/badge/pypi-v0.1.0-orange.svg)
+**AI-powered git commit message generator CLI** — write clear, Conventional Commit messages automatically, right from your terminal.
 
 ## Features
 
 - 🤖 Generates Conventional Commit messages automatically using AI (OpenAI or Gemini backends)
-- ⚡ CLI-first — fits directly into your existing git workflow, no extra UI needed
-- 🆓 Free to use — bring your own API key, no subscription or paywall
+- ⚡ CLI-first — fits directly into your existing git workflow
+- 🆓 Free to use — bring your own API key, zero subscription cost
 - 🔌 Pluggable AI provider support (OpenAI / Gemini)
+- 🛡️ Handles edge cases: missing API key, no staged files, API errors
 
 ## Installation
 
-**Option 1 — via pip**
-```bash
-pip install commit-sage
-```
-
-**Option 2 — from source**
 ```bash
 git clone https://github.com/monobuildstudio/commit-sage.git
 cd commit-sage
@@ -34,15 +25,13 @@ git add .
 commit-sage generate
 ```
 
-commit-sage reads your staged changes, sends the diff to your configured AI provider, and returns a ready-to-use Conventional Commit message.
-
 ## Why commit-sage
 
-Writing good commit messages is tedious and often skipped under deadline pressure — commit-sage removes that friction by turning your staged diff into a clean, structured commit message in seconds. It's built for developers who already live in the terminal and want AI assistance without leaving their git workflow. Lightweight, open-source, and provider-agnostic — no vendor lock-in.
+Writing good commit messages under deadline pressure is tedious — commit-sage turns your staged diff into a clean Conventional Commit message in seconds. Built for developers who live in the terminal and want AI assistance without leaving their git workflow.
 
 ## Contributing
 
-Issues and pull requests are welcome — feel free to open one if you'd like to improve commit-sage.
+Issues and pull requests welcome.
 
 ## License
 
