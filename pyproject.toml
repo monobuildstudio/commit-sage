@@ -1,0 +1,38 @@
+# Built commit-sage with free AI tools
+
+If you've ever stared at a terminal prompt trying to summarize twelve changed files into one meaningful sentence, you know the pain. "fix stuff." "wip." "final final v2 actually fixed now." We've all done it. Commit messages are one of those small things that quietly rot a codebase's history — until six months later, when you're doing a `git blame` and have no idea why a change was made.
+
+That annoyance is exactly why I built **commit-sage**.
+
+## What it is
+
+commit-sage is a small Python CLI tool that generates commit messages for you, automatically, based on your staged changes. You stage your files as usual with `git add`, run one command, and it hands you back a clean, Conventional Commit–style message — no manual writing required.
+
+Technically, it's pretty simple under the hood:
+
+- It reads your staged diff via git
+- Sends that diff (plus a bit of prompt engineering) to an AI provider's API
+- Parses the response into a properly formatted Conventional Commit message
+- Lets you review/edit before committing
+
+The CLI is built with `click` for the command interface, `httpx` for API calls, and `rich` for cleaner terminal output. It supports multiple AI backends, so you're not locked into a single provider — you bring your own API key and pick what works for you.
+
+## How I built it
+
+I built the whole thing using free AI-assisted coding tools for the actual development process — from scaffolding the CLI structure to refining the provider logic and cleaning up the codebase. It's a nice example of the loop closing on itself: using AI tools to build a tool whose entire job is generating better outputs *with* AI. I went through a few iterations — first a rough script that just called one provider, then refactored into a proper dispatch pattern once I added a second backend, cleaning up duplicated logic and moving prompts into constants instead of scattering them through the code.
+
+Nothing here required paid tooling. The point was partly to prove that a genuinely useful dev tool doesn't need an expensive toolchain to get built and shipped — just a clear scope and some patience with the boring parts (argument parsing, error handling, config loading — the stuff that isn't fun but is what makes a CLI actually usable).
+
+## Why bother automating commit messages?
+
+Because commit history is documentation. A clean, consistent commit log makes changelogs easier to generate, code review easier to follow, and debugging six months later far less painful. commit-sage doesn't replace your judgment — it still shows you the generated message before it's committed — but it removes the blank-page problem of "how do I phrase this."
+
+It's free, it's open source, and it's meant to be small and easy to read through if you want to fork it or adapt the provider logic for your own use case.
+
+## Try it / contribute
+
+The project is still early — MVP stage — and I'd genuinely appreciate feedback, bug reports, or PRs if you try it out and hit rough edges.
+
+👉 Check it out here: [LINK]
+
+If commit messages have ever been the most annoying five seconds of your git workflow, give it a spin and let me know what you think.
