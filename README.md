@@ -1,14 +1,17 @@
 # commit-sage
 
-**AI-powered git commit message generator CLI** — write clear, Conventional Commit messages automatically, right from your terminal.
+**AI-powered git commit message generator CLI** — generate Conventional Commit messages from your staged diff, using your own API key.
+
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![Python Version](https://img.shields.io/badge/python-3.10%2B-blue.svg)
 
 ## Features
 
-- 🤖 Generates Conventional Commit messages automatically using AI (OpenAI or Gemini backends)
+- 🤖 Generates Conventional Commit messages from staged git diffs via AI (OpenAI / Gemini backends)
+- 🔑 BYOK — bring your own API key, no middleman, no data collection
+- 🆓 Zero-subscription — free and open-source, no paywall, no vendor lock-in
+- 💻 Local diff processing — your code never touches a third-party server except your chosen AI provider
 - ⚡ CLI-first — fits directly into your existing git workflow
-- 🆓 Free to use — bring your own API key, zero subscription cost
-- 🔌 Pluggable AI provider support (OpenAI / Gemini)
-- 🛡️ Handles edge cases: missing API key, no staged files, API errors
 
 ## Installation
 
@@ -24,14 +27,6 @@ pip install -r requirements.txt
 git add .
 commit-sage generate
 ```
-
-## Why commit-sage
-
-Writing good commit messages under deadline pressure is tedious — commit-sage turns your staged diff into a clean Conventional Commit message in seconds. Built for developers who live in the terminal and want AI assistance without leaving their git workflow.
-
-## Contributing
-
-Issues and pull requests welcome.
 
 ## License
 
